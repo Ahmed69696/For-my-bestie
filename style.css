@@ -1,0 +1,264 @@
+/*
+  Lavender Purple Apology Site – style.css
+  Theme: #C8A2C8 (soft lavender) & #E6E6FA (lavender mist)
+  Design: glassmorphism, soft glow, subtle gradients, responsive layout.
+*/
+
+/* Reset & base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+:root {
+  /* Light theme variables */
+  --bg-gradient: linear-gradient(135deg, #E6E6FA, #C8A2C8);
+  --text: #2e1d44;
+  --accent: #4b2c6f;
+  --btn-bg: rgba(255, 255, 255, 0.2);
+  --card-bg: rgba(255, 255, 255, 0.25);
+  --note-bg: rgba(255,255,255,0.6);
+  --promise-color: #5a3b80;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.dark-theme {
+  /* Dark (night) theme variables */
+  --bg-gradient: linear-gradient(135deg, #2c003e, #1a001a);
+  --text: #f0e6f5;
+  --accent: #ffb3ff;
+  --btn-bg: rgba(0, 0, 0, 0.3);
+  --card-bg: rgba(0, 0, 0, 0.3);
+  --note-bg: rgba(255,255,255,0.4);
+  --promise-color: #ddaaff;
+}
+
+html, body {
+  height: 100%;
+  background: var(--bg-gradient);
+  overflow-x: hidden;
+  color: var(--text);
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  scroll-behavior: smooth;
+}
+
+/* Typography */
+h1, h2 {
+  font-family: 'Dancing Script', cursive;
+  color: var(--accent);
+}
+
+h1 {
+  font-size: 2.8rem;
+  text-align: center;
+  text-shadow: 0 0 8px rgba(255,255,255,0.6);
+}
+
+h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+p, li {
+  line-height: 1.6;
+  font-size: 1rem;
+}
+
+/* Glowing button */
+.heart-btn {
+  background: var(--btn-bg);
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(8px);
+  color: var(--accent);
+  padding: 0.8rem 1.4rem;
+  border-radius: 30px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.heart-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+}
+
+/* Hero */
+.hero {
+  width: 100%;
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 2rem;
+}
+
+.hero-subtitle {
+  max-width: 600px;
+  margin: 1rem 0 2rem;
+  color: #3a2a58;
+}
+
+/* Glassmorphism cards */
+.cards-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  padding: 1rem;
+}
+.card {
+  background: var(--card-bg);
+  border-radius: 15px;
+  padding: 1rem 1.5rem;
+  min-width: 200px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 30px rgba(0,0,0,0.1);
+  font-size: 1.1rem;
+  color: #4b2c6f;
+  transition: transform 0.4s;
+}
+.card:hover {
+  transform: translateY(-6px) scale(1.03);
+}
+
+/* Memory notes floating */
+.jar {
+  position: relative;
+  width: 90%;
+  max-width: 600px;
+  height: 250px;
+  margin: 2rem auto;
+  background: rgba(255,255,255,0.2);
+  border-radius: 20px;
+  backdrop-filter: blur(12px);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.note {
+  background: rgba(255,255,255,0.6);
+  margin: 0.3rem;
+  padding: 0.5rem 1rem;
+  border-radius: 10px;
+  animation: float 6s ease-in-out infinite;
+}
+@keyframes float {
+  0% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(2deg); }
+  100% { transform: translateY(0) rotate(0deg); }
+}
+
+/* Promise list */
+.promise ul {
+  list-style: none;
+  padding: 0;
+}
+.promise li {
+  margin: 0.5rem 0;
+  font-weight: 600;
+  color: #5a3b80;
+}
+
+/* Final Section */
+.final {
+  text-align: center;
+  padding: 3rem 1rem;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  margin: 2rem;
+}
+.final-text {
+  font-size: 2rem;
+  color: #4b2c6f;
+  text-shadow: 0 0 10px rgba(255,255,255,0.7);
+}
+.final-heart {
+  margin-top: 1rem;
+  animation: beat 1.5s infinite;
+}
+@keyframes beat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+/* Background – moon & stars */
+.background {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: -1;
+}
+.moon {
+  position: absolute;
+  top: 10%;
+  right: 15%;
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle at 30% 30%, #fff, #e0e0ff);
+  border-radius: 50%;
+  box-shadow: 0 0 30px rgba(255,255,255,0.6);
+  animation: float 8s ease-in-out infinite;
+}
+.star {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: #fff;
+  border-radius: 50%;
+  opacity: 0.8;
+  animation: twinkle 5s infinite;
+}
+.star1 { top: 20%; left: 10%; }
+.star2 { top: 30%; left: 70%; }
+.star3 { top: 55%; left: 25%; }
+.star4 { top: 75%; left: 80%; }
+.star5 { top: 85%; left: 40%; }
+@keyframes twinkle { 0%,100% { opacity:0.5; } 50% { opacity:1; } }
+
+/* Footer */
+footer {
+  margin-top: auto;
+  padding: 1rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #4b2c6f;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  h1 { font-size: 2.2rem; }
+  .card { min-width: 150px; }
+  .hero { min-height: 60vh; }
+}
+/* Additional styles */
+.floating-heart {
+  position: fixed;
+  background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 32 29.6" xmlns="http://www.w3.org/2000/svg"><path d="M23.6,0c-3.4,0-6.4,2-7.6,5C14.8,2,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,9.4,16,21.2,16,21.2s16-11.8,16-21.2 C32,3.8,28.2,0,23.6,0z" fill=%22%23ff69b4%22/></svg>') no-repeat center/contain;
+  animation: float-up 4s linear forwards;
+  pointer-events: none;
+  opacity: 0.9;
+}
+@keyframes float-up {
+  0% { transform: translateY(0) scale(1); opacity:0.9; }
+  100% { transform: translateY(-120vh) scale(1.5); opacity:0; }
+}
+.hero-subtitle.small {
+  font-size: 1rem;
+  font-weight: 500;
+  margin-top: 0.5rem;
+  color: #5a3b80;
+}
